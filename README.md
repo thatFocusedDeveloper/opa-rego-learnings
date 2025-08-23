@@ -24,6 +24,10 @@ Set `REGO_V0=1` (env) to pass `--rego-v1-compatible=false` to the OPA CLI.
 ```bash
 opa version         # displany OPA and Rego version
 
+# Print function
+print("Looking for input.user:", input.user)  
+
+
 # Evaluate OPA policy
 # evaluates the policy, where policies/policy.rego is the directory structure and 
 # 'data.policy.allow' is the value of the field we are looking into the policy.rego file

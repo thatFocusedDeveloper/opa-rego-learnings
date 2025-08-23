@@ -10,3 +10,16 @@ test_allow_allice {
         }
     }
 }
+
+test_not_allow_by_default {
+    not allow 
+}
+
+test_allow_if_admin {
+    allow with input as {
+        "user": {
+            "name": "alice",
+            "roles": ["admin"]
+        }
+    }
+}
