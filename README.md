@@ -42,6 +42,11 @@ opa eval --format raw --data policies/policy.rego 'data.policy.allow'
 opa eval --data policies/regoV0/policy_v0.rego --format raw --v0-compatible 'data.policy.allow' --input data/input.json
 
 opa test .          # test all the 
-opa test
+
+# Test all files from given test repo against the given policy repo
+# tests/regoV0 -> Test Repo
+# policies/regoV0 -> policy Repo
+# -v -> verbose
+opa test tests/regoV0 policies/regoV0 -v --v0-compatible
 
 ```

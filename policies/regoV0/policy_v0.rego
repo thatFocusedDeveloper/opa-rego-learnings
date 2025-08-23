@@ -1,4 +1,4 @@
-package policy
+package policy_v0
 
 default allow = false
 
