@@ -25,12 +25,21 @@ Set `REGO_V0=1` (env) to pass `--rego-v1-compatible=false` to the OPA CLI.
 opa version         # displany OPA and Rego version
 
 # Evaluate OPA policy
-opa eval --data policies/policy.rego 'data.policy.allow' 
 # evaluates the policy, where policies/policy.rego is the directory structure and 
 # 'data.policy.allow' is the value of the field we are looking into the policy.rego file
+opa eval --data policies/policy.rego 'data.policy.allow' 
+
 
 # Evaluate OPA and Print the only the value of the variable allow, instead of returning a JSON value
 opa eval --format raw --data policies/policy.rego 'data.policy.allow'
+
+# Evaluate using an input file
+# --data policies/regoV0/policy_v0.rego         -> Policy Fild
+# --format raw                                  -> Print only the policy value, instead of returning a JSON Response Body
+# --v0-compatible                               -> Compile in v0 compatibility mode
+# 'data.policy.allow'                           -> Policy value being checked
+#  --input data/input.json                      -> Provide input from File
+opa eval --data policies/regoV0/policy_v0.rego --format raw --v0-compatible 'data.policy.allow' --input data/input.json
 
 opa test .          # test all the 
 opa test
