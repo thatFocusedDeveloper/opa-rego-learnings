@@ -2,13 +2,13 @@ OPA?=opa
 REGO_DIRS:=policies tests
 DATA_DIR:=data
 INPUT:=input.json
-QUERY:=data.example.allow
+QUERY:=data.policy.allow
 
 # If you need Rego v0 semantics with OPA >= 1.0, export:
 #   export REGO_V0=1
 REGO_FLAGS:=
 ifdef REGO_V0
-REGO_FLAGS += --rego-v1-compatible=false
+REGO_FLAGS += --v0-compatible
 endif
 
 .PHONY: help fmt lint test eval build run clean

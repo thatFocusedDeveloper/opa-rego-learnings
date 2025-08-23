@@ -1,0 +1,7 @@
+{
+    "user": {
+        "name": "alice",
+        "age": 20,
+        "email": "alice@example.com"
+    }
+}

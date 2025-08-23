@@ -18,3 +18,21 @@ make build         # produce OPA bundle (bundle.tar.gz)
 
 ## Rego v0 compatibility
 Set `REGO_V0=1` (env) to pass `--rego-v1-compatible=false` to the OPA CLI.
+
+
+## Frequent Rego Commands 
+```bash
+opa version         # displany OPA and Rego version
+
+# Evaluate OPA policy
+opa eval --data policies/policy.rego 'data.policy.allow' 
+# evaluates the policy, where policies/policy.rego is the directory structure and 
+# 'data.policy.allow' is the value of the field we are looking into the policy.rego file
+
+# Evaluate OPA and Print the only the value of the variable allow, instead of returning a JSON value
+opa eval --format raw --data policies/policy.rego 'data.policy.allow'
+
+opa test .          # test all the 
+opa test
+
+```
