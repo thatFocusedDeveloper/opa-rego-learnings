@@ -54,3 +54,16 @@ opa test .          # test all the
 opa test tests/regoV0 policies/regoV0 -v --v0-compatible
 
 ```
+
+
+## OPA Server
+```bash
+    # Run OPA Server 
+    # --addr localhost:8181        ->Address: Run on a Specifice port
+    # --v0-compatible              -> Mode: v0 compatibility mode
+    # policies/regoV0/             -> Policies: Specific Pilicy Package
+    # opa-server.log               -> Log File
+    opa run --server --addr localhost:8181 --v0-compatible policies/regoV0/ > opa-server.log 2>&1 &
+
+    # Make query to a simple policy at 
+```
